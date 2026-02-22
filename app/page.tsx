@@ -1,65 +1,96 @@
+'use client';
+
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="relative min-h-screen w-full bg-[#0a0a0a] flex flex-col items-center justify-between p-6 sm:p-12 overflow-hidden selection:bg-cyan-500">
+      
+      {/* 1. Декоративные фоновые элементы (вместо обычной картинки) */}
+      <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src="/bg.webp"
+          alt="Background"
+          fill
+          className="object-cover grayscale"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+      </div>
+      
+      {/* Анимированный градиентный круг на фоне */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-600/20 rounded-full blur-[120px] animate-pulse" />
+
+      {/* 2. Header / Logo Section */}
+      <div className="relative z-10 w-full flex justify-between items-start">
+        <div className="border-l-4 border-cyan-500 pl-4">
+          <p className="text-cyan-500 font-mono text-xs tracking-widest uppercase">Version 2.0</p>
+          <h2 className="text-white font-black text-xl tracking-tighter">DEMO_GAMES</h2>
+        </div>
+        <div className="text-right hidden sm:block">
+          <p className="text-white/40 text-[10px] font-mono leading-none">STAY SHARP / PLAY HARD</p>
+        </div>
+      </div>
+
+      {/* 3. Central Branding */}
+      
+      <div className="relative z-10 flex flex-col items-center text-center">
+        <div className="relative">
+          <h1 className="text-[12vw] leading-[0.8] font-black italic text-transparent stroke-text tracking-tighter uppercase">
+            Battle
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <h1 className="text-[12vw] leading-[0.8] font-black italic text-white tracking-tighter uppercase">
+            Arena
+          </h1>
+          {/* Плашка "Rock Paper Scissors" поверх заголовка */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-cyan-500 text-black px-4 py-1 skew-x-[-12deg] font-bold text-sm md:text-xl whitespace-nowrap">
+            ROCK • PAPER • SCISSORS
+          </div>
+        </div>
+      </div>
+
+      {/* 4. Bottom Section: Mascot and Actions */}
+      <div className="relative z-10 w-full max-w-6xl flex flex-col md:flex-row items-center justify-between gap-12">
+        
+        {/* Маскот слева (на десктопе) */}
+        <div className="order-2 md:order-1 relative group">
+          <div className="absolute inset-0 bg-cyan-500 rounded-full blur-2xl opacity-0 group-hover:opacity-20 transition-opacity" />
+          <Image
+            src="/mascots.png"
+            alt="Mascot"
+            width={300}
+            height={300}
+            className="relative z-10 w-48 md:w-64 lg:w-80 object-contain hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(6,182,212,0.5)]"
+          />
+        </div>
+
+        {/* Кнопки справа (на десктопе) */}
+        <div className="order-1 md:order-2 flex flex-col gap-4 w-full md:w-auto min-w-[300px]">
+          <Link href="/game/bot" className="group">
+            <div className="relative overflow-hidden bg-white px-8 py-5 flex items-center justify-between transform transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[8px_8px_0px_0px_rgba(6,182,212,1)]">
+              <span className="text-black font-black text-xl uppercase italic">Training Mode</span>
+              <span className="text-black/30 group-hover:text-cyan-500 transition-colors">VS BOT</span>
+            </div>
+          </Link>
+
+          <Link href="/game/friend" className="group">
+            <div className="relative overflow-hidden border-2 border-white/20 bg-transparent px-8 py-5 flex items-center justify-between transform transition-all duration-300 group-hover:-translate-y-1 group-hover:border-cyan-500 group-hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.1)]">
+              <span className="text-white font-black text-xl uppercase italic">Ranked Duel</span>
+              <span className="text-white/30 group-hover:text-white transition-colors">VS FRIEND</span>
+            </div>
+          </Link>
+
+          <p className="text-[10px] text-white/40 font-mono text-center md:text-right mt-2 uppercase tracking-widest">
+            © 2024 Design by Muro / Digital Edition
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      {/* CSS для контурного текста (можно вынести в глобальный css) */}
+      <style jsx>{`
+        .stroke-text {
+          -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+        }
+      `}</style>
+    </main>
   );
 }
